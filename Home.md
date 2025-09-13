@@ -1,7 +1,6 @@
 # 项目概述
 
-
-**本文档引用的文件**  
+**本文档引用的文件**
 
 - [README.md](file://README.md)
 - [package.json](file://package.json)
@@ -9,6 +8,7 @@
 - [src/lib/LeafletManyPoint.ts](file://src/lib/LeafletManyPoint.ts)
 
 ## 目录
+
 1. [简介](#简介)
 2. [项目结构](#项目结构)
 3. [核心功能模块](#核心功能模块)
@@ -20,9 +20,11 @@
 
 ## 简介
 
-LeafletMapBlock 是一个基于 Vue 3 和 Leaflet 的前端地图可视化组件库，旨在解决在 Web 地图上渲染海量地理数据时的性能瓶颈问题。传统基于 DOM 的标记渲染方式在处理万级点位时会导致严重的性能下降，而本项目通过 Canvas 技术实现高效绘制，显著提升了渲染效率和交互流畅性。
+LeafletMapBlock 是一个基于 Vue 3 和 Leaflet 的前端地图可视化组件库，旨在解决在 Web 地图上渲染海量地理数据时的性能瓶颈问题。传统基于
+DOM 的标记渲染方式在处理万级点位时会导致严重的性能下降，而本项目通过 Canvas 技术实现高效绘制，显著提升了渲染效率和交互流畅性。
 
-该项目主要包含两大核心功能模块：`ManyMarkersCanvas` 用于大规模点数据的高性能渲染，`LeafletMapBlockLayer` 用于地图瓦片网格与坐标标注。这些功能不仅适用于大规模数据展示，也适用于地图服务异常排查等运维场景。
+该项目主要包含两大核心功能模块：`ManyMarkersCanvas` 用于大规模点数据的高性能渲染，`LeafletMapBlockLayer`
+用于地图瓦片网格与坐标标注。这些功能不仅适用于大规模数据展示，也适用于地图服务异常排查等运维场景。
 
 ## 项目结构
 
@@ -42,7 +44,8 @@ LeafletMapBlock 是一个基于 Vue 3 和 Leaflet 的前端地图可视化组件
 └── 其他构建配置文件
 ```
 
-**Section sources**  
+**Section sources**
+
 - [README.md](file://README.md#L1-L71)
 - [package.json](file://package.json#L1-L44)
 
@@ -50,35 +53,42 @@ LeafletMapBlock 是一个基于 Vue 3 和 Leaflet 的前端地图可视化组件
 
 ### ManyMarkersCanvas：万级点位的Canvas高效渲染
 
-`ManyMarkersCanvas` 是一个自定义的 Leaflet 图层类，继承自 `L.Layer`，专门用于在地图上高效渲染大量标记点。它通过 HTML5 Canvas 实现非 DOM 渲染，避免了浏览器对成千上万个 DOM 节点的管理开销。
+`ManyMarkersCanvas` 是一个自定义的 Leaflet 图层类，继承自 `L.Layer`，专门用于在地图上高效渲染大量标记点。它通过 HTML5
+Canvas 实现非 DOM 渲染，避免了浏览器对成千上万个 DOM 节点的管理开销。
 
-该模块支持自定义图标（支持图片和 SVG）、文字标签，并提供了点击、悬停等交互事件回调。通过可视区域裁剪（`bounds.contains(latLng)`）和图标缓存机制（`imageCache` 和 `svgImageCache`），确保只渲染当前视口内的点位，极大提升了性能。
+该模块支持自定义图标（支持图片和 SVG）、文字标签，并提供了点击、悬停等交互事件回调。通过可视区域裁剪（`bounds.contains(latLng)`
+）和图标缓存机制（`imageCache` 和 `svgImageCache`），确保只渲染当前视口内的点位，极大提升了性能。
 
-**Section sources**  
+**Section sources**
+
 - [src/lib/LeafletManyPoint.ts](file://src/lib/LeafletManyPoint.ts#L19-L260)
 
 ### LeafletMapBlockLayer：地图瓦片网格与坐标标注
 
-`LeafletMapBlockLayer` 继承自 `L.GridLayer`，用于在地图上渲染带有网格线和文本标注的瓦片图层。每个瓦片都是一个 `<canvas>` 元素，在其上绘制红色虚线网格，并标注该瓦片的 `x`, `y`, `z` 坐标值。
+`LeafletMapBlockLayer` 继承自 `L.GridLayer`，用于在地图上渲染带有网格线和文本标注的瓦片图层。每个瓦片都是一个 `<canvas>`
+元素，在其上绘制红色虚线网格，并标注该瓦片的 `x`, `y`, `z` 坐标值。
 
-此功能对于地图服务调试非常有价值。当某块地图加载异常时，开发者可通过坐标快速定位其对应的静态资源 URL（如 `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`），从而排查服务器响应或缓存问题。
+此功能对于地图服务调试非常有价值。当某块地图加载异常时，开发者可通过坐标快速定位其对应的静态资源
+URL（如 `https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png`），从而排查服务器响应或缓存问题。
 
 ```mermaid
 classDiagram
-class LeafletMapBlockLayer {
-+constructor(data : CanvasLayerOptions)
-+createTile(coords : any) : HTMLCanvasElement
-}
-class L~GridLayer~ {
-<<abstract>>
-}
-LeafletMapBlockLayer --|> L~GridLayer~ : 继承
+    class LeafletMapBlockLayer {
+        +constructor(data: CanvasLayerOptions)
+        +createTile(coords: any): HTMLCanvasElement
+    }
+    class L~GridLayer~ {
+        <<abstract>>
+    }
+    LeafletMapBlockLayer --|> L~GridLayer~: 继承
 ```
 
-**Diagram sources**  
+**Diagram sources**
+
 - [src/lib/LeafletMapBlock.ts](file://src/lib/LeafletMapBlock.ts#L28-L77)
 
-**Section sources**  
+**Section sources**
+
 - [src/lib/LeafletMapBlock.ts](file://src/lib/LeafletMapBlock.ts#L1-L78)
 - [README.md](file://README.md#L10-L25)
 
@@ -105,19 +115,20 @@ LeafletMapBlockLayer --|> L~GridLayer~ : 继承
 
 ```mermaid
 sequenceDiagram
-participant Map as 地图实例
-participant Layer as 自定义图层
-participant Canvas as Canvas元素
-Map->>Layer : addLayer()
-Layer->>Layer : onAdd(map)
-Layer->>Layer : _initCanvas()
-Layer->>Canvas : 创建canvas并添加到pane
-Map->>Layer : moveend/zoomanim事件
-Layer->>Layer : _reset/_animateZoom
-Layer->>Canvas : 重绘内容
+    participant Map as 地图实例
+    participant Layer as 自定义图层
+    participant Canvas as Canvas元素
+    Map ->> Layer: addLayer()
+    Layer ->> Layer: onAdd(map)
+    Layer ->> Layer: _initCanvas()
+    Layer ->> Canvas: 创建canvas并添加到pane
+    Map ->> Layer: moveend/zoomanim事件
+    Layer ->> Layer: _reset/_animateZoom
+    Layer ->> Canvas: 重绘内容
 ```
 
-**Diagram sources**  
+**Diagram sources**
+
 - [src/lib/LeafletManyPoint.ts](file://src/lib/LeafletManyPoint.ts#L30-L35)
 - [src/lib/LeafletMapBlock.ts](file://src/lib/LeafletMapBlock.ts#L30-L35)
 
@@ -130,6 +141,7 @@ Layer->>Canvas : 重绘内容
 ### 图标缓存机制
 
 使用 `Map` 对象实现图像缓存：
+
 - `imageCache`: 缓存普通图片资源
 - `svgImageCache`: 缓存 SVG 字符串转换后的图像
 
@@ -143,7 +155,8 @@ Layer->>Canvas : 重绘内容
 
 通过 `requestAnimationFrame` 实现平滑动画，并在缩放时使用 CSS3 变换（`L.DomUtil.setTransform`）避免频繁重绘，提升用户体验。
 
-**Section sources**  
+**Section sources**
+
 - [src/lib/LeafletManyPoint.ts](file://src/lib/LeafletManyPoint.ts#L150-L180)
 
 ## 使用场景与示例
@@ -153,10 +166,10 @@ Layer->>Canvas : 重绘内容
 适用于展示城市POI、用户分布、设备位置等万级点位数据，保持地图流畅操作。
 
 ```typescript
-import { ManyMarkersCanvas } from 'leaflet-map-block/dist/LeafletManyPoint';
+import {ManyMarkersCanvas} from 'leaflet-map-block/dist/LeafletManyPoint';
 
 const points = [
-  { lat: 39.9, lng: 116.4, title: '北京', icon: 'pin.png', iconSize: [20, 20] }
+  {lat: 39.9, lng: 116.4, title: '北京', icon: 'pin.png', iconSize: [20, 20]}
   // ... 更多点位
 ];
 
@@ -169,11 +182,13 @@ map.addLayer(markerLayer);
 启用 `LeafletMapBlockLayer` 后，每块地图将显示其 `x,y,z` 坐标，便于快速定位问题瓦片。
 
 ```typescript
-import { LeafletMapBlockLayer } from 'leaflet-map-block/dist/LeafletMapBlock';
-map.addLayer(new LeafletMapBlockLayer({ lineDash: [2, 2] }));
+import {LeafletMapBlockLayer} from 'leaflet-map-block/dist/LeafletMapBlock';
+
+map.addLayer(new LeafletMapBlockLayer({lineDash: [2, 2]}));
 ```
 
-**Section sources**  
+**Section sources**
+
 - [README.md](file://README.md#L40-L60)
 - [src/lib/LeafletManyPoint.ts](file://src/lib/LeafletManyPoint.ts#L1-L261)
 
@@ -190,22 +205,25 @@ map.addLayer(new LeafletMapBlockLayer({ lineDash: [2, 2] }));
 
 ### 核心依赖
 
-| 包名 | 用途 |
-|------|------|
-| `leaflet` | 地图引擎 |
-| `vue` | 前端框架（Vue 3） |
-| `coordtransform` | 坐标系转换工具 |
-| `rbush` | R树空间索引（可用于进一步优化） |
+| 包名               | 用途               |
+|------------------|------------------|
+| `leaflet`        | 地图引擎             |
+| `vue`            | 前端框架（Vue 3）      |
+| `coordtransform` | 坐标系转换工具          |
+| `rbush`          | R树空间索引（可用于进一步优化） |
 
 ### 开发依赖
 
 使用 Vite + Vue 3 + TypeScript 构建现代前端工作流，支持类型检查与高效打包。
 
-**Section sources**  
+**Section sources**
+
 - [package.json](file://package.json#L1-L44)
 
 ## 总结
 
-LeafletMapBlock 项目通过 Canvas 技术有效解决了 Web 地图中大规模点数据渲染的性能难题。其两大核心模块 `ManyMarkersCanvas` 与 `LeafletMapBlockLayer` 分别针对数据可视化与地图运维提供了实用解决方案。
+LeafletMapBlock 项目通过 Canvas 技术有效解决了 Web 地图中大规模点数据渲染的性能难题。其两大核心模块 `ManyMarkersCanvas`
+与 `LeafletMapBlockLayer` 分别针对数据可视化与地图运维提供了实用解决方案。
 
-项目采用 TypeScript 实现类型安全，遵循 Leaflet 插件开发规范，具备良好的可扩展性和集成性。结合 Vue 3 生态，适合构建高性能地理信息可视化应用。未来可结合 `rbush` 实现空间索引查询，进一步提升交互性能。
+项目采用 TypeScript 实现类型安全，遵循 Leaflet 插件开发规范，具备良好的可扩展性和集成性。结合 Vue 3
+生态，适合构建高性能地理信息可视化应用。未来可结合 `rbush` 实现空间索引查询，进一步提升交互性能。
